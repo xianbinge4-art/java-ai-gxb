@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gxb.mapper.ClazzsMapper">
+    <update id="update">
+        update clazzs
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="room != null">
+                room = #{room},
+            </if>
+            <if test="beginDate != null">
+                begin_date = #{beginDate},
+            </if>
+            <if test="endDate != null">
+                end_date = #{endDate},
+            </if>
+            <if test="masterId != null">
+                master_id = #{masterId},
+            </if>
+            <if test="subject != null">
+                subject = #{subject},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+    <select id="findPage" resultType="com.gxb.pojo.Clazzs">
+        select id, name, room, begin_date, end_date, master_id, subject, create_time, update_time
+        from clazzs
+        <where>
+            <if test="id != null">
+                id = #{id}
+            </if>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="room != null and room != ''">
+                and room like concat('%', #{room}, '%')
+            </if>
+            <if test="beginDate != null">
+                and begin_date &gt;= #{beginDate}
+            </if>
+            <if test="endDate != null">
+                and end_date &lt;= #{endDate}
+            </if>
+            <if test="masterId != null">
+                and master_id = #{masterId}
+            </if>
+            <if test="subject != null">
+                and subject = #{subject}
+            </if>
+        </where>
+        order by update_time desc
+    </select>
+
+
+</mapper>
+
