@@ -9,6 +9,7 @@ import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 @Component
@@ -27,4 +28,6 @@ public interface ClazzsMapper {
     void save(Clazzs c);
 
     List<Clazzs> findPage(ClazzsQueryParam queryParam);
+
+    List<Map<String, Object>> getClazzCount();
 }

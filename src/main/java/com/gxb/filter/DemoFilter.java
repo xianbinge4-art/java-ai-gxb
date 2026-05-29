@@ -1,3 +1,4 @@
+/*
 package com.gxb.filter;
 
 import jakarta.servlet.*;
@@ -7,8 +8,14 @@ import lombok.extern.slf4j.Slf4j;
 import java.io.IOException;
 
 @Slf4j
-@WebFilter(urlPatterns = "/*")
+*/
+/*@WebFilter*//*
+*/
+/*(urlPatterns = "/*")*//*
+
 public class DemoFilter implements Filter {
+
+
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
@@ -26,3 +33,4 @@ public class DemoFilter implements Filter {
         log.info("过滤器销毁");
     }
 }
+*/

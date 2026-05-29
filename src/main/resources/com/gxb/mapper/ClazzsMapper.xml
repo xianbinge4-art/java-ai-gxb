@@ -28,33 +28,58 @@
         where id = #{id}
     </update>
     <select id="findPage" resultType="com.gxb.pojo.Clazzs">
-        select id, name, room, begin_date, end_date, master_id, subject, create_time, update_time
-        from clazzs
+        select c.id,
+               c.name,
+               c.room,
+               c.begin_date,
+               c.end_date,
+               c.master_id,
+               e.name as master_name,
+               c.subject,
+               c.create_time,
+               c.update_time,
+               case
+                   when curdate() &lt; c.begin_date then '未开班'
+                   when curdate() &gt; c.end_date then '已结课'
+                   else '在读'
+               end as status
+        from clazzs c
+        left join emp e on c.master_id = e.id
         <where>
             <if test="id != null">
-                id = #{id}
+                c.id = #{id}
             </if>
             <if test="name != null and name != ''">
-                and name like concat('%', #{name}, '%')
+                and c.name like concat('%', #{name}, '%')
             </if>
             <if test="room != null and room != ''">
-                and room like concat('%', #{room}, '%')
+                and c.room like concat('%', #{room}, '%')
             </if>
             <if test="beginDate != null">
-                and begin_date &gt;= #{beginDate}
+                and c.begin_date &gt;= #{beginDate}
             </if>
             <if test="endDate != null">
-                and end_date &lt;= #{endDate}
+                and c.end_date &lt;= #{endDate}
             </if>
             <if test="masterId != null">
-                and master_id = #{masterId}
+                and c.master_id = #{masterId}
             </if>
             <if test="subject != null">
-                and subject = #{subject}
+                and c.subject = #{subject}
             </if>
         </where>
-        order by update_time desc
+        order by c.update_time desc
     </select>
+
+        <select id="getClazzCount" resultType="java.util.Map">
+            select c.name as name,
+                   count(s.id) as value
+            from clazzs c
+                     left join student s on s.clazz_id = c.id
+            group by c.id, c.name
+            order by c.id
+        </select>
+
 
 
 </mapper>

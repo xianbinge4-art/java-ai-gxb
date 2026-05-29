@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gxb.mapper.StudentMapper">
+    <update id="violation">
+        update student
+        set violation_count = violation_count + 1,
+            violation_score = violation_score + #{score},
+            update_time = #{updateTime}
+        where id = #{id}
+    </update>
+
+    <update id="put">
+        update student
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="no != null">no = #{no},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="idCard != null">id_card = #{idCard},</if>
+            <if test="isCollege != null">is_college = #{isCollege},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="degree != null">degree = #{degree},</if>
+            <if test="graduationDate != null">graduation_date = #{graduationDate},</if>
+            <if test="clazzId != null">clazz_id = #{clazzId},</if>
+            <if test="violationCount != null">violation_count = #{violationCount},</if>
+            <if test="violationScore != null">violation_score = #{violationScore},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="delete">
+        delete from student where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="findPage" resultType="com.gxb.pojo.Student">
+        select s.id,
+               s.name,
+               s.no,
+               s.gender,
+               s.phone,
+               s.id_card,
+               s.is_college,
+               s.address,
+               s.degree,
+               s.graduation_date,
+               s.clazz_id,
+               c.name as clazz_name,
+               s.violation_count,
+               s.violation_score,
+               s.create_time,
+               s.update_time
+        from student s
+        left join clazzs c on s.clazz_id = c.id
+        <where>
+            <if test="id != null">
+                s.id = #{id}
+            </if>
+            <if test="name != null and name != ''">
+                and s.name like concat('%', #{name}, '%')
+            </if>
+            <if test="no != null and no != ''">
+                and s.no = #{no}
+            </if>
+            <if test="gender != null">
+                and s.gender = #{gender}
+            </if>
+            <if test="phone != null and phone != ''">
+                and s.phone = #{phone}
+            </if>
+            <if test="idCard != null and idCard != ''">
+                and s.id_card = #{idCard}
+            </if>
+            <if test="isCollege != null">
+                and s.is_college = #{isCollege}
+            </if>
+            <if test="address != null and address != ''">
+                and s.address like concat('%', #{address}, '%')
+            </if>
+            <if test="degree != null">
+                and s.degree = #{degree}
+            </if>
+            <if test="graduationDate != null">
+                and s.graduation_date = #{graduationDate}
+            </if>
+            <if test="clazzId != null">
+                and s.clazz_id = #{clazzId}
+            </if>
+            <if test="violationCount != null">
+                and s.violation_count = #{violationCount}
+            </if>
+            <if test="violationScore != null">
+                and s.violation_score = #{violationScore}
+            </if>
+            <if test="createTime != null">
+                and s.create_time = #{createTime}
+            </if>
+            <if test="updateTime != null">
+                and s.update_time = #{updateTime}
+            </if>
+        </where>
+        order by s.update_time desc
+    </select>
+
+    <select id="getDegree" resultType="java.util.Map">
+        select case degree
+                   when 1 then '初中'
+                   when 2 then '高中'
+                   when 3 then '大专'
+                   when 4 then '本科'
+                   when 5 then '硕士'
+                   when 6 then '博士'
+                   else '未知'
+                   end as name,
+               count(*) as value
+        from student
+        group by degree
+        order by degree
+    </select>
+</mapper>

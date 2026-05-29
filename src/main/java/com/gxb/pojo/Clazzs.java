@@ -31,6 +31,9 @@ public class Clazzs {
     // 班主任ID
     private Integer masterId;
 
+    // 班主任姓名
+    private String masterName;
+
     // 学科
     // 1:java, 2:前端, 3:大数据, 4:Python, 5:Go, 6:嵌入式
     private Integer subject;
@@ -40,4 +43,7 @@ public class Clazzs {
 
     // 修改时间
     private LocalDateTime updateTime;
+
+    // 班级状态
+    private String status;
 }

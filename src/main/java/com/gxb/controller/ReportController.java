@@ -33,4 +33,18 @@ public class ReportController {
         List<Map<String,Object>>  list= reportService.getGendr();
         return Result.success(list);
     }
+
+    @GetMapping("studentCountData")
+    public Result GetstudentCountData(){
+        Map<String,Object>  map= reportService.getClazzStudentData();
+        return Result.success(map);
+    }
+
+
+
+    @GetMapping("studentDegreeData")
+    public Result GetstudentDegreeData(){
+        List<Map<String,Object>> list=reportService.getStudentDegree();
+        return Result.success(list);
+    }
 }
